@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>血戰鋼鋸嶺｜鋼鐵英雄 (Hacksaw Ridge) — 太平洋戰爭最後一戰</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#18191A',
+            charcoalLight: '#212325',
+            oliveSmoke: '#2E312E',
+            oliveBorder: '#444844',
+            copperGold: '#C59B48',
+            copperLight: '#DFBA6E',
+            crimsonRed: '#B8292F',
+            crimsonDark: '#8E1D22',
+            parchment: '#F4F1EA',
+            mutedSand: '#B8B3A8'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            serif: ['Noto Serif TC', 'serif'],
+            display: ['Cinzel', 'Noto Serif TC', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 全域深岩灰沉穩質感與膠片微粒感 */
+    body {
+      background-color: #18191A;
+      color: #F4F1EA;
+      overflow-x: hidden;
+    }
+
+    /* 細微電影膠片顆粒質感疊加 */
+    .film-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* =========================================
+       Magic UI 特效 1: Shimmer Button (微光閃爍按鈕)
+       ========================================= */
+    .magic-shimmer-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 0.5rem;
+      padding: 0.875rem 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #F4F1EA;
+      background: linear-gradient(135deg, #2E312E 0%, #1C1E1F 100%);
+      border: 1px solid rgba(197, 155, 72, 0.45);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(244, 241, 234, 0.15);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .magic-shimmer-btn.primary-crimson {
+      background: linear-gradient(135deg, #B8292F 0%, #7C191D 100%);
+      border: 1px solid rgba(244, 241, 234, 0.35);
+      box-shadow: 0 10px 30px -8px rgba(184, 41, 47, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .magic-shimmer-btn:hover {
+      transform: translateY(-2px);
+      border-color: #C59B48;
+      box-shadow: 0 14px 34px -8px rgba(197, 155, 72, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .magic-shimmer-btn.primary-crimson:hover {
+      box-shadow: 0 14px 36px -6px rgba(184, 41, 47, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .magic-shimmer-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* 流動光束掃過效果 */
+    .magic-shimmer-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        transparent 10%,
+        rgba(244, 241, 234, 0.12) 40%,
+        rgba(197, 155, 72, 0.45) 50%,
+        rgba(244, 241, 234, 0.12) 60%,
+        transparent 90%
+      );
+      transform: skewX(-20deg);
+      animation: shimmerSweep 3.4s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      45% { left: 150%; }
+      100% { left: 150%; }
+    }
+
+    /* =========================================
+       Magic UI 特效 2: Blur Fade & Text Reveal
+       ========================================= */
+    .blur-fade-item {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .blur-fade-item.is-visible {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0);
+    }
+
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    /* =========================================
+       Magic UI 特效 3: Bento Grid Spotlight & Border Beam
+       ========================================= */
+    .bento-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(46, 49, 46, 0.72) 0%, rgba(28, 30, 31, 0.92) 100%);
+      border: 1px solid rgba(197, 155, 72, 0.18);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .bento-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      background: radial-gradient(
+        450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(197, 155, 72, 0.14),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(197, 155, 72, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    .bento-card:hover::after {
+      opacity: 1;
+    }
+
+    /* 流動邊框光束 (Border Beam) */
+    @property --beam-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    .border-beam-highlight {
+      position: relative;
+    }
+
+    .border-beam-highlight::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 1rem;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--beam-angle),
+        transparent 0deg,
+        transparent 280deg,
+        #C59B48 325deg,
+        #B8292F 350deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: rotateBeam 5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotateBeam {
+      to {
+        --beam-angle: 360deg;
+      }
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #18191A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3A3D3A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C59B48;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimsonRed selection:text-parchment film-grain">
+
+  <!-- =========================================
+       頂部導覽列 (Sticky Glassmorphism Navbar)
+       ========================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-charcoal/85 backdrop-blur-md border-b border-oliveBorder/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+      <!-- 品牌雙名稱識別 -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-oliveSmoke border border-copperGold/40 flex items-center justify-center shadow-inner group-hover:border-crimsonRed transition-colors">
+          <!-- 紅十字軍醫徽章 SVG -->
+          <svg class="w-5 h-5 text-crimsonRed" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-serif font-bold tracking-wider text-parchment flex items-center gap-1.5">
+            <span>血戰鋼鋸嶺</span>
+            <span class="text-copperGold">|</span>
+            <span>鋼鐵英雄</span>
+          </div>
+          <div class="text-[10px] sm:text-xs font-display tracking-[0.22em] text-mutedSand uppercase">
+            Hacksaw Ridge (2016)
+          </div>
+        </div>
+      </a>
+
+      <!-- 桌面版導覽連結 -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-mutedSand">
+        <a href="#true-story" class="hover:text-copperGold transition-colors">真實事件改編</a>
+        <a href="#synopsis" class="hover:text-copperGold transition-colors">劇情大綱</a>
+        <a href="#cast" class="hover:text-copperGold transition-colors">演員陣容</a>
+        <a href="#trailer" class="hover:text-copperGold transition-colors">官方預告</a>
+        <a href="#gallery" class="hover:text-copperGold transition-colors">海報與劇照</a>
+        <a href="#info" class="hover:text-copperGold transition-colors">上映與獎項</a>
+      </nav>
+
+      <!-- 右側迷你 Shimmer CTA -->
+      <div class="flex items-center gap-3">
+        <a href="#trailer" class="magic-shimmer-btn primary-crimson !py-2 !px-4 text-xs sm:text-sm rounded-lg">
+          <i class="fa-solid fa-play mr-1.5 text-xs"></i>觀看預告
+        </a>
+        <!-- 手機版漢堡選單按鈕 -->
+        <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden p-2 rounded-lg bg-oliveSmoke border border-oliveBorder text-parchment hover:border-copperGold">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoalLight border-b border-oliveBorder px-4 pt-2 pb-5 space-y-2">
+      <a href="#true-story" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-oliveSmoke text-parchment font-medium">真實事件改編</a>
+      <a href="#synopsis" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-oliveSmoke text-parchment font-medium">劇情大綱</a>
+      <a href="#cast" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-oliveSmoke text-parchment font-medium">演員陣容</a>
+      <a href="#trailer" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-oliveSmoke text-parchment font-medium">官方預告片</a>
+      <a href="#gallery" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-oliveSmoke text-parchment font-medium">海報與劇照畫廊</a>
+      <a href="#info" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-oliveSmoke text-parchment font-medium">電影資訊與榮譽</a>
+    </div>
+  </header>
+
+  <!-- =========================================
+       1. 主視覺英雄區 (Hero Section)
+       ========================================= -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <!-- 背景動態氣氛層與海報融合 -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="images (2).jpg"
+        onerror="this.onerror=null; this.src='https://placehold.co/1600x900/18191A/C59B48?text=HACKSAW+RIDGE';"
+        alt="血戰鋼鋸嶺 鋼鐵英雄 戰場意象"
+        class="w-full h-full object-cover object-center opacity-35 scale-105 transition-transform duration-1000"
+      />
+      <!-- 多層次中間調漸層遮罩確保高對比文字清晰度 -->
+      <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/60"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-charcoal/80"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- 左側核心電影文案 -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 頂部標籤徽章 -->
+          <div class="blur-fade-item inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-oliveSmoke/90 border border-copperGold/40 text-xs sm:text-sm font-medium text-copperLight tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-crimsonRed animate-pulse"></span>
+            <span>太平洋戰爭最後一戰</span>
+            <span class="text-oliveBorder">|</span>
+            <span>奧斯卡最佳剪輯、最佳音效剪輯大獎</span>
+          </div>
+
+          <!-- 雙名稱主標題 -->
+          <div class="blur-fade-item delay-100 space-y-2">
+            <p class="font-display text-sm sm:text-base md:text-lg tracking-[0.28em] text-copperGold font-bold uppercase">
+              BASED ON THE INCREDIBLE TRUE STORY • HACKSAW RIDGE
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-parchment leading-[1.15]">
+              血戰鋼鋸嶺
+              <span class="block sm:inline text-copperGold font-bold text-3xl sm:text-4xl md:text-5xl mt-1 sm:mt-0">
+                ｜鋼鐵英雄
+              </span>
+            </h1>
+          </div>
+
+          <!-- 副標與核心精神 -->
+          <p class="blur-fade-item delay-200 text-lg sm:text-xl font-serif text-parchment/95 border-l-4 border-crimsonRed pl-4 py-1 leading-relaxed">
+            「導演梅爾·吉勃遜重回神壇力作——不帶一槍一彈，單槍匹馬救出 75 名傷兵的二戰奇蹟。」
+          </p>
+
+          <p class="blur-fade-item delay-300 text-sm sm:text-base text-mutedSand leading-relaxed max-w-2xl">
+            改編自美國陸軍軍醫<strong class="text-parchment font-semibold">戴斯蒙·杜斯（Desmond T. Doss）</strong>真實事蹟。1945 年沖繩島戰役最慘烈的前田高地（鋼鋸嶺）上，身為良心拒服兵役者的他拒絕攜帶任何武器，卻在槍林彈雨中憑藉信念與雙手，將 75 名重傷同袍一一從百尺懸崖垂降生還，成為美國史上首位獲頒「國會榮譽勳章」的拒服兵役者。
+          </p>
+
+          <!-- Magic UI Shimmer Button CTA 群組 -->
+          <div class="blur-fade-item delay-400 flex flex-wrap items-center gap-4 pt-2">
+            <a href="#trailer" class="magic-shimmer-btn primary-crimson text-sm sm:text-base">
+              <i class="fa-solid fa-film mr-2.5"></i>
+              <span>觀看官方預告片</span>
+            </a>
+            <a href="#true-story" class="magic-shimmer-btn text-sm sm:text-base">
+              <i class="fa-solid fa-book-open mr-2.5 text-copperGold"></i>
+              <span>探索真實歷史事件</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右側經典國際版海報卡片 (含 Border Beam 光束特效) -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end blur-fade-item delay-200">
+          <div
+            onclick="openLightbox('images (4).jpg', '《血戰鋼鋸嶺｜鋼鐵英雄》國際版主海報：戴斯蒙·杜斯背負同袍穿梭硝煙，寫下『美國史上最偉大的英雄之一，從未開過一槍』的傳奇。')"
+            class="bento-card border-beam-highlight group relative w-full max-w-[360px] cursor-pointer p-2.5 shadow-2xl"
+          >
+            <div class="relative overflow-hidden rounded-xl aspect-[2/3] bg-charcoalLight">
+              <img
+                src="images (4).jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x900/2E312E/F4F1EA?text=HACKSAW+RIDGE+POSTER';"
+                alt="血戰鋼鋸嶺 鋼鐵英雄 官方主海報"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-parchment/90 bg-charcoal/80 backdrop-blur-sm px-3 py-2 rounded-lg border border-oliveBorder/60">
+                <span><i class="fa-solid fa-expand mr-1.5 text-copperGold"></i>點擊檢視完整海報</span>
+                <span class="text-crimsonRed font-bold">+ 75 LIVES</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       2. 真實事件改編 & Magic UI Number Ticker
+       ========================================= -->
+  <section id="true-story" class="py-20 sm:py-24 bg-charcoalLight/70 border-y border-oliveBorder/40 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- 區塊標題 -->
+      <div class="blur-fade-item max-w-3xl mb-14">
+        <div class="inline-flex items-center gap-2 text-copperGold font-display text-xs tracking-[0.25em] uppercase font-bold mb-2">
+          <span class="w-8 h-[1px] bg-copperGold"></span>
+          <span>TRUE HISTORICAL ACCOUNT</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment mb-4">
+          真實事件改編：不帶武器的戰場奇蹟
+        </h2>
+        <p class="text-mutedSand text-sm sm:text-base leading-relaxed">
+          根據維基百科與美國國會榮譽勳章官方檔案記載，電影忠實還原了二戰美軍第 77 步兵師第 307 團軍醫<strong class="text-parchment">戴斯蒙·湯瑪斯·杜斯（1919–2006）</strong>在 1945 年沖繩戰役中的真實英勇事蹟。
+        </p>
+      </div>
+
+      <!-- Magic UI Number Ticker 核心數據列 -->
+      <div id="stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-14">
+        <div class="bento-card p-6 text-center blur-fade-item">
+          <div class="text-xs uppercase tracking-widest text-copperGold font-semibold mb-2">鋼鋸嶺生還人數</div>
+          <div class="font-serif text-4xl sm:text-5xl font-black text-parchment flex items-baseline justify-center gap-1">
+            <span class="number-ticker" data-target="75">0</span>
+            <span class="text-lg sm:text-xl text-crimsonRed font-bold">名</span>
+          </div>
+          <p class="text-xs text-mutedSand mt-2">美軍官方認證單人救出傷兵數</p>
+        </div>
+
+        <div class="bento-card p-6 text-center blur-fade-item delay-100">
+          <div class="text-xs uppercase tracking-widest text-copperGold font-semibold mb-2">全場開火次數</div>
+          <div class="font-serif text-4xl sm:text-5xl font-black text-parchment flex items-baseline justify-center gap-1">
+            <span class="number-ticker" data-target="0">0</span>
+            <span class="text-lg sm:text-xl text-copperGold font-bold">發</span>
+          </div>
+          <p class="text-xs text-mutedSand mt-2">堅守信仰，未攜帶任何槍械上陣</p>
+        </div>
+
+        <div class="bento-card p-6 text-center blur-fade-item delay-200">
+          <div class="text-xs uppercase tracking-widest text-copperGold font-semibold mb-2">懸崖徹夜搶救</div>
+          <div class="font-serif text-4xl sm:text-5xl font-black text-parchment flex items-baseline justify-center gap-1">
+            <span class="number-ticker" data-target="12">0</span>
+            <span class="text-lg sm:text-xl text-copperGold font-bold">小時</span>
+          </div>
+          <p class="text-xs text-mutedSand mt-2">1945年5月5日於前田高地獨自搜救</p>
+        </div>
+
+        <div class="bento-card p-6 text-center blur-fade-item delay-300">
+          <div class="text-xs uppercase tracking-widest text-copperGold font-semibold mb-2">第89屆奧斯卡</div>
+          <div class="font-serif text-4xl sm:text-5xl font-black text-parchment flex items-baseline justify-center gap-1">
+            <span class="number-ticker" data-target="2">0</span>
+            <span class="text-lg sm:text-xl text-crimsonRed font-bold">項大獎</span>
+          </div>
+          <p class="text-xs text-mutedSand mt-2">最佳剪輯、最佳音效剪輯（6項提名）</p>
+        </div>
+      </div>
+
+      <!-- 經典祈禱台詞橫幅 (Text Reveal) -->
+      <div class="blur-fade-item bento-card border-beam-highlight p-6 sm:p-10 mb-14 text-center bg-oliveSmoke/40">
+        <i class="fa-solid fa-quote-left text-2xl text-copperGold/60 mb-3 block"></i>
+        <blockquote class="font-serif text-xl sm:text-3xl font-bold text-parchment tracking-wide mb-3">
+          「主啊，求你讓我再救一個。」
+        </blockquote>
+        <p class="font-display text-xs sm:text-sm tracking-[0.2em] text-copperGold uppercase">
+          “Please Lord, help me get one more.” — Private First Class Desmond T. Doss
+        </p>
+      </div>
+
+      <!-- Magic UI Bento Grid: 真實歷史三維度解析 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 卡片 1 -->
+        <div class="bento-card p-7 blur-fade-item flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-lg bg-crimsonRed/15 border border-crimsonRed/40 flex items-center justify-center text-crimsonRed mb-5">
+              <i class="fa-solid fa-cross text-lg"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-parchment mb-3">
+              良心拒服兵役者與信仰堅持
+            </h3>
+            <p class="text-sm text-mutedSand leading-relaxed">
+              戴斯蒙·杜斯出生於美國維吉尼亞州林奇堡，是虔誠的「基督復臨安息日會」教徒。受十誡中「不可殺人」與童年家庭經歷影響，他在 1942 年珍珠港事件後自願應徵入伍，卻堅持不持槍、不殺生，並遵守週六安息日。他在訓練期間飽受同袍排擠與長官軍事法庭威脅，仍堅持以「軍醫（Combat Medic）」身分奔赴前線救人。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-oliveBorder/50 text-xs text-copperGold font-medium">
+            維吉尼亞州林奇堡 • 1942 年入伍
+          </div>
+        </div>
+
+        <!-- 卡片 2 -->
+        <div class="bento-card p-7 blur-fade-item delay-100 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-lg bg-copperGold/15 border border-copperGold/40 flex items-center justify-center text-copperGold mb-5">
+              <i class="fa-solid fa-mountain text-lg"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-parchment mb-3">
+              沖繩前田高地（鋼鋸嶺）絕壁救援
+            </h3>
+            <p class="text-sm text-mutedSand leading-relaxed">
+              1945 年 4 月底至 5 月初，美軍進攻日本沖繩島首里防線關鍵屏障「前田高地」（高約 120 公尺的險峻懸崖，美軍稱之為 Hacksaw Ridge）。在日軍猛烈炮火反撲、大部隊被迫撤下懸崖之際，杜斯獨自留在炮火連天的崖頂，冒著狙擊手與迫擊炮威脅，用自創的「雙套結」繩索將 75 名重傷士兵（包含連長與曾欺負他的同袍）逐一垂降至崖底。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-oliveBorder/50 text-xs text-copperGold font-medium">
+            1945 年 5 月 5 日 • 沖繩前田高地
+          </div>
+        </div>
+
+        <!-- 卡片 3 -->
+        <div class="bento-card p-7 blur-fade-item delay-200 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-lg bg-parchment/10 border border-parchment/30 flex items-center justify-center text-parchment mb-5">
+              <i class="fa-solid fa-medal text-lg text-copperGold"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-parchment mb-3">
+              杜魯門總統親授國會榮譽勳章
+            </h3>
+            <p class="text-sm text-mutedSand leading-relaxed">
+              在後續戰鬥中，杜斯為掩護戰友被手榴彈碎片炸傷雙腿，隨後又被狙擊手擊碎左臂，卻仍將擔架讓給傷勢更重的同袍。1945 年 10 月 12 日，美國總統哈利·S·杜魯門在白宮草坪親自為他佩掛美國最高軍事榮譽「國會榮譽勳章」，杜魯門感嘆道：「我為你感到驕傲，你配得上這份榮耀，這比當總統還要偉大。」
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-oliveBorder/50 text-xs text-copperGold font-medium">
+            1945 年 10 月 12 日 • 白宮授勳典禮
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================
+       3. 劇情大綱 (Synopsis - Two Acts)
+       ========================================= -->
+  <section id="synopsis" class="py-20 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="blur-fade-item max-w-3xl mb-14">
+        <div class="inline-flex items-center gap-2 text-copperGold font-display text-xs tracking-[0.25em] uppercase font-bold mb-2">
+          <span class="w-8 h-[1px] bg-copperGold"></span>
+          <span>STORY SYNOPSIS</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment mb-4">
+          劇情大綱：從信仰試煉到地獄救援
+        </h2>
+        <p class="text-mutedSand text-sm sm:text-base leading-relaxed">
+          導演梅爾·吉勃遜以極具張力的雙幕結構，前段刻畫和平主義者與軍隊體制的劇烈碰撞，後段則以寫實震撼的戰場視聽語言呈現人性光輝。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- 第一幕 -->
+        <div class="bento-card overflow-hidden blur-fade-item flex flex-col">
+          <div class="relative h-60 sm:h-72 overflow-hidden">
+            <img
+              src="2016081215223139044.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x500/2E312E/F4F1EA?text=ACT+I+TRIAL+OF+FAITH';"
+              alt="新兵訓練營杜斯與史密提對峙"
+              class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded bg-charcoal/85 border border-copperGold/50 text-xs font-bold text-copperGold tracking-widest">
+              ACT I • 第一幕
+            </div>
+            <h3 class="absolute bottom-4 left-6 right-6 font-serif text-2xl font-bold text-parchment">
+              信仰的試煉：傑克森堡軍營與軍事法庭
+            </h3>
+          </div>
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-sm sm:text-base text-mutedSand leading-relaxed">
+              成長於維吉尼亞州藍嶺山脈的戴斯蒙·杜斯，自幼目睹曾參與一戰的父親湯姆因戰爭創傷而酗酒家暴，深感暴力之惡。長大後，他在醫院邂逅了溫柔堅定的護士桃樂絲·舒特，兩人墜入愛河並訂下婚約。
+            </p>
+            <p class="text-sm sm:text-base text-mutedSand leading-relaxed">
+              太平洋戰爭爆發後，杜斯決心報效國家並志願擔任前線軍醫，但進入南卡羅來納州傑克森堡新兵訓練營後，他拒絕觸碰步槍的原則引發豪威爾中士與長官傑克·格洛弗上尉的強烈不滿。即便遭到同袍史密提等人夜半毆打、取消婚假甚至被送上軍事法庭面臨牢獄之災，杜斯依然寸步不讓。最終在一戰老兵父親的奔走協助下，軍方正式批准他以不持槍軍醫身分隨軍出征。
+            </p>
+          </div>
+        </div>
+
+        <!-- 第二幕 -->
+        <div class="bento-card overflow-hidden blur-fade-item delay-100 flex flex-col">
+          <div class="relative h-60 sm:h-72 overflow-hidden">
+            <img
+              src="images (3).jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x500/2E312E/F4F1EA?text=ACT+II+MIRACLE+AT+HACKSAW';"
+              alt="硝煙戰火中奔跑的軍醫"
+              class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded bg-crimsonRed/90 border border-parchment/30 text-xs font-bold text-parchment tracking-widest">
+              ACT II • 第二幕
+            </div>
+            <h3 class="absolute bottom-4 left-6 right-6 font-serif text-2xl font-bold text-parchment">
+              鋼鋸嶺的奇蹟：1945 沖繩島絕壁救援
+            </h3>
+          </div>
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-sm sm:text-base text-mutedSand leading-relaxed">
+              1945 年春，杜斯所屬的第 77 步兵師奉命接替傷亡慘重的第 96 師，攀爬繩網攻佔日軍重兵把守的沖繩「鋼鋸嶺」。崖頂瞬間化為人間煉獄，濃霧、焦土與暗堡交織成死亡陷阱。杜斯毫無懼色地穿梭在槍林彈雨中為傷員包紮止血，贏得了史密提與全體戰友的敬重。
+            </p>
+            <p class="text-sm sm:text-base text-mutedSand leading-relaxed">
+              翌日清晨，日軍發動大規模反攻，美軍防線潰敗被迫撤離懸崖。然而杜斯聽到崖頂傷兵的哀嚎，毅然選擇留下。在長達一整夜的生死搜救中，他每救下一人便向天祈禱「主啊，求你讓我再救一個」，硬是將 75 名垂危戰友垂降送回安全地帶。當美軍再度發起總攻時，全連士兵一致表示：「沒有戴斯蒙，我們不願再上去。」
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================
+       4. 演員與角色陣容 (Cast & Characters)
+       ========================================= -->
+  <section id="cast" class="py-20 sm:py-24 bg-charcoalLight/70 border-y border-oliveBorder/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="blur-fade-item max-w-3xl mb-14">
+        <div class="inline-flex items-center gap-2 text-copperGold font-display text-xs tracking-[0.25em] uppercase font-bold mb-2">
+          <span class="w-8 h-[1px] bg-copperGold"></span>
+          <span>CAST & CHARACTERS</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment mb-4">
+          主要演員與角色介紹
+        </h2>
+        <p class="text-mutedSand text-sm sm:text-base leading-relaxed">
+          實力派演員陣容細膩詮釋大時代下的信仰抉擇、戰場袍澤情誼與家庭羈絆。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- 演員 1: 安德魯·加菲爾德 -->
+        <div class="bento-card p-6 blur-fade-item flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-crimsonRed/20 border border-crimsonRed/40 text-crimsonRed text-xs font-bold mb-2">
+                  奧斯卡最佳男主角提名
+                </span>
+                <h3 class="font-serif text-xl font-bold text-parchment">安德魯·加菲爾德</h3>
+                <p class="text-xs font-display tracking-wider text-mutedSand uppercase">Andrew Garfield</p>
+              </div>
+              <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-copperGold/60 shrink-0">
+                <img src="images (2).jpg" alt="戴斯蒙·杜斯" class="w-full h-full object-cover" />
+              </div>
+            </div>
+            <div class="text-sm font-bold text-copperGold mb-2">
+              飾 戴斯蒙·杜斯（Pfc. Desmond T. Doss）
+            </div>
+            <p class="text-sm text-mutedSand leading-relaxed">
+              虔誠的基督復臨安息日會信徒，二戰美軍第 77 步兵師第 307 團軍醫。堅守「不持槍、不殺生」戒律，在沖繩鋼鋸嶺戰役中獨自救出 75 名傷兵，獲頒美國國會榮譽勳章。
+            </p>
+          </div>
+        </div>
+
+        <!-- 演員 2: 山姆·沃辛頓 -->
+        <div class="bento-card p-6 blur-fade-item delay-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-oliveSmoke border border-oliveBorder text-copperLight text-xs font-semibold mb-2">
+                  步兵連指揮官
+                </span>
+                <h3 class="font-serif text-xl font-bold text-parchment">山姆·沃辛頓</h3>
+                <p class="text-xs font-display tracking-wider text-mutedSand uppercase">Sam Worthington</p>
+              </div>
+              <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-oliveBorder shrink-0">
+                <img src="images (4).jpg" alt="傑克·格洛弗上尉" class="w-full h-full object-cover object-top" />
+              </div>
+            </div>
+            <div class="text-sm font-bold text-copperGold mb-2">
+              飾 傑克·格洛弗上尉（Capt. Jack Glover）
+            </div>
+            <p class="text-sm text-mutedSand leading-relaxed">
+              務實嚴峻的連隊指揮官。起初認為杜斯不帶武器上戰場不僅會送命更會連累弟兄，試圖將其調離前線；但在見證杜斯於鋼鋸嶺的神蹟救援後，對他產生由衷敬佩與道歉。
+            </p>
+          </div>
+        </div>
+
+        <!-- 演員 3: 路克·布萊西 -->
+        <div class="bento-card p-6 blur-fade-item delay-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-oliveSmoke border border-oliveBorder text-copperLight text-xs font-semibold mb-2">
+                  前線步槍兵
+                </span>
+                <h3 class="font-serif text-xl font-bold text-parchment">路克·布萊西</h3>
+                <p class="text-xs font-display tracking-wider text-mutedSand uppercase">Luke Bracey</p>
+              </div>
+              <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-oliveBorder shrink-0">
+                <img src="2016081215223139044.jpg" alt="史密提·萊克" class="w-full h-full object-cover object-left" />
+              </div>
+            </div>
+            <div class="text-sm font-bold text-copperGold mb-2">
+              飾 史密提·萊克（Smitty Ryker）
+            </div>
+            <p class="text-sm text-mutedSand leading-relaxed">
+              性格強悍、孤兒出身的同袍。在訓練營時因誤解杜斯是懦夫而對其百般刁難，但在沖繩戰壕生死與共的經歷中，逐漸理解杜斯的勇氣並成為他最信任的戰友。
+            </p>
+          </div>
+        </div>
+
+        <!-- 演員 4: 泰瑞莎·帕瑪 -->
+        <div class="bento-card p-6 blur-fade-item flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-oliveSmoke border border-oliveBorder text-copperLight text-xs font-semibold mb-2">
+                  心靈支柱
+                </span>
+                <h3 class="font-serif text-xl font-bold text-parchment">泰瑞莎·帕瑪</h3>
+                <p class="text-xs font-display tracking-wider text-mutedSand uppercase">Teresa Palmer</p>
+              </div>
+              <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-oliveBorder shrink-0">
+                <img src="images (1).jpg" alt="桃樂絲·舒特" class="w-full h-full object-cover object-left" />
+              </div>
+            </div>
+            <div class="text-sm font-bold text-copperGold mb-2">
+              飾 桃樂絲·舒特（Dorothy Schutte）
+            </div>
+            <p class="text-sm text-mutedSand leading-relaxed">
+              林奇堡醫院的年輕護士，也是杜斯的摯愛與未婚妻。她引導杜斯走上醫學救護之路，並送給他一本隨身攜帶的口袋《聖經》，成為杜斯在戰火中最堅實的精神力量。
+            </p>
+          </div>
+        </div>
+
+        <!-- 演員 5: 雨果·威明 -->
+        <div class="bento-card p-6 blur-fade-item delay-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-oliveSmoke border border-oliveBorder text-copperLight text-xs font-semibold mb-2">
+                  一戰退伍老兵
+                </span>
+                <h3 class="font-serif text-xl font-bold text-parchment">雨果·威明</h3>
+                <p class="text-xs font-display tracking-wider text-mutedSand uppercase">Hugo Weaving</p>
+              </div>
+              <div class="w-12 h-12 rounded-full bg-oliveSmoke border-2 border-oliveBorder flex items-center justify-center shrink-0 text-copperGold font-serif font-bold">
+                HW
+              </div>
+            </div>
+            <div class="text-sm font-bold text-copperGold mb-2">
+              飾 湯姆·杜斯（Tom Doss）
+            </div>
+            <p class="text-sm text-mutedSand leading-relaxed">
+              戴斯蒙的父親，第一次世界大戰退伍軍人。因戰場創傷與同袍全數陣亡而長期深陷痛苦與酗酒，反對兒子參軍；但在兒子面臨軍事法庭審判時，親自穿上一戰軍裝向昔日長官求助。
+            </p>
+          </div>
+        </div>
+
+        <!-- 演員 6: 文斯·范恩 -->
+        <div class="bento-card p-6 blur-fade-item delay-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-oliveSmoke border border-oliveBorder text-copperLight text-xs font-semibold mb-2">
+                  訓練營教官
+                </span>
+                <h3 class="font-serif text-xl font-bold text-parchment">文斯·范恩</h3>
+                <p class="text-xs font-display tracking-wider text-mutedSand uppercase">Vince Vaughn</p>
+              </div>
+              <div class="w-12 h-12 rounded-full bg-oliveSmoke border-2 border-oliveBorder flex items-center justify-center shrink-0 text-copperGold font-serif font-bold">
+                VV
+              </div>
+            </div>
+            <div class="text-sm font-bold text-copperGold mb-2">
+              飾 豪威爾中士（Sgt. Howell）
+            </div>
+            <p class="text-sm text-mutedSand leading-relaxed">
+              新兵訓練營的鐵血教官，嘴硬心軟、說話犀利。負責將年輕新兵鍛鍊成能存活下來的戰士，起初對杜斯拒絕持槍感到荒謬，最終在鋼鋸嶺戰役中與杜斯並肩作戰。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       5. 官方預告片 (Official Trailer Section)
+       ========================================= -->
+  <section id="trailer" class="py-20 sm:py-24 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="blur-fade-item text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 text-copperGold font-display text-xs tracking-[0.25em] uppercase font-bold mb-2">
+          <span class="w-8 h-[1px] bg-copperGold"></span>
+          <span>OFFICIAL TRAILER</span>
+          <span class="w-8 h-[1px] bg-copperGold"></span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment mb-3">
+          《血戰鋼鋸嶺｜鋼鐵英雄》官方預告片
+        </h2>
+        <p class="text-mutedSand text-sm sm:text-base">
+          感受梅爾·吉勃遜鏡頭下震撼人心的戰場史詩與純粹信仰力量。
+        </p>
+      </div>
+
+      <!-- YouTube 16:9 響應式高質感播放器容器 -->
+      <div class="blur-fade-item bento-card border-beam-highlight p-2 sm:p-3 bg-charcoalLight shadow-2xl">
+        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
+          <iframe
+            class="absolute inset-0 w-full h-full"
+            src="https://www.youtube.com/embed/2Kp-PdrZzNI?rel=0"
+            title="血戰鋼鋸嶺｜鋼鐵英雄 (Hacksaw Ridge) 官方預告片"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- 播放器下方工具列與 YouTube 備用連結 -->
+        <div class="px-3 sm:px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 text-xs sm:text-sm text-mutedSand">
+            <span class="inline-flex items-center px-2.5 py-1 rounded bg-crimsonRed/20 text-crimsonRed font-bold border border-crimsonRed/30">
+              HD 1080P
+            </span>
+            <span>Hacksaw Ridge (2016) — Official Theatrical Trailer</span>
+          </div>
+          <a
+            href="https://youtu.be/2Kp-PdrZzNI?si=ulQ-uYRrNZX3-4Fb"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="magic-shimmer-btn !py-2 !px-4 text-xs sm:text-sm"
+          >
+            <i class="fa-brands fa-youtube text-crimsonRed mr-2 text-base"></i>
+            <span>於 YouTube 開啟原片</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================
+       6. 海報與劇照畫廊 (Gallery & Posters)
+       ========================================= -->
+  <section id="gallery" class="py-20 sm:py-24 bg-charcoalLight/70 border-y border-oliveBorder/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="blur-fade-item flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-copperGold font-display text-xs tracking-[0.25em] uppercase font-bold mb-2">
+            <span class="w-8 h-[1px] bg-copperGold"></span>
+            <span>POSTERS & FILM STILLS</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment">
+            官方海報與精選劇照畫廊
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-mutedSand">
+          <i class="fa-solid fa-magnifying-glass-plus text-copperGold mr-1.5"></i>
+          點擊任意海報或劇照，可開啟高畫質燈箱檢視完整畫面與場景解說
+        </p>
+      </div>
+
+      <!-- 第一排：官方紀念海報 (3張直式海報) -->
+      <div class="mb-10">
+        <h3 class="text-sm font-bold tracking-widest text-copperGold uppercase mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-award"></i> 官方紀念海報系列
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          
+          <!-- 海報 1: 鋼盔彈孔海報 -->
+          <div
+            onclick="openLightbox('2016081215223037427.jpg', '【官方海報】太平洋戰爭最後一戰：透過被子彈擊穿的鋼盔彈孔，凝視火海中堅定前行的軍醫背影。')"
+            class="bento-card group cursor-pointer p-2.5 blur-fade-item"
+          >
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-charcoal">
+              <img
+                src="2016081215223037427.jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x900/2E312E/F4F1EA?text=POSTER+1';"
+                alt="鋼盔彈孔主海報"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <p class="text-xs text-parchment font-medium">太平洋戰爭最後一戰 • 鋼盔彈孔版海報</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 海報 2: 烈火硝煙人物海報 -->
+          <div
+            onclick="openLightbox('images (6).jpg', '【官方人物海報】不摧信念：烈火與硝煙交織出戴斯蒙·杜斯的堅毅面容，詮釋戰火中不動搖的信仰。')"
+            class="bento-card group cursor-pointer p-2.5 blur-fade-item delay-100"
+          >
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-charcoal">
+              <img
+                src="images (6).jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x900/2E312E/F4F1EA?text=POSTER+2';"
+                alt="不摧信念人物海報"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <p class="text-xs text-parchment font-medium">不摧信念 • 烈火硝煙人物海報</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 海報 3: 復古戰場奔跑海報 -->
+          <div
+            onclick="openLightbox('images (5).jpg', '【復古質感海報】唯有堅毅英雄志，槍林彈雨任馳騁（When the order came to retreat, one man stayed.）。')"
+            class="bento-card group cursor-pointer p-2.5 blur-fade-item delay-200"
+          >
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-charcoal">
+              <img
+                src="images (5).jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x900/2E312E/F4F1EA?text=POSTER+3';"
+                alt="復古戰場奔跑海報"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <p class="text-xs text-parchment font-medium">唯有堅毅英雄志 • 撤退命令下獨自留守</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 第二排：經典電影劇照 (5張劇照 Bento 網格) -->
+      <div>
+        <h3 class="text-sm font-bold tracking-widest text-copperGold uppercase mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-clapperboard"></i> 經典電影劇照場景
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          
+          <!-- 劇照 1 (佔 6 欄) -->
+          <div
+            onclick="openLightbox('images (2).jpg', '【電影劇照】軍醫戴斯蒙·杜斯（安德魯·加菲爾德 飾）手握隨身《聖經》，身旁擺放著標有紅十字徽章的鋼盔。')"
+            class="md:col-span-6 bento-card group cursor-pointer p-2.5 blur-fade-item"
+          >
+            <div class="relative aspect-[16/10] rounded-lg overflow-hidden bg-charcoal">
+              <img
+                src="images (2).jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x500/2E312E/F4F1EA?text=STILL+1';"
+                alt="戴斯蒙·杜斯手持聖經與紅十字鋼盔"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/20 to-transparent flex items-end p-4">
+                <div>
+                  <span class="text-[11px] text-copperGold font-bold uppercase tracking-wider">Faith & Duty</span>
+                  <p class="text-sm text-parchment font-medium">手握聖經與紅十字鋼盔的戰地軍醫</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 劇照 2 (佔 6 欄) -->
+          <div
+            onclick="openLightbox('images (1).jpg', '【電影劇照】戰火前的純真歲月：戴斯蒙·杜斯與護士桃樂絲·舒特（泰瑞莎·帕瑪 飾）在林奇堡醫院結緣相戀。')"
+            class="md:col-span-6 bento-card group cursor-pointer p-2.5 blur-fade-item delay-100"
+          >
+            <div class="relative aspect-[16/10] rounded-lg overflow-hidden bg-charcoal">
+              <img
+                src="images (1).jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x500/2E312E/F4F1EA?text=STILL+2';"
+                alt="戴斯蒙·杜斯與護士桃樂絲·舒特"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/20 to-transparent flex items-end p-4">
+                <div>
+                  <span class="text-[11px] text-copperGold font-bold uppercase tracking-wider">Lynchburg, Virginia</span>
+                  <p class="text-sm text-parchment font-medium">戴斯蒙與未婚妻桃樂絲·舒特的溫馨時光</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 劇照 3 (佔 4 欄) -->
+          <div
+            onclick="openLightbox('2016081215223139044.jpg', '【電影劇照】傑克森堡新兵訓練營：堅持不持槍的杜斯面臨同袍史密提·萊克（路克·布萊西 飾）的質疑與衝突。')"
+            class="md:col-span-4 bento-card group cursor-pointer p-2.5 blur-fade-item"
+          >
+            <div class="relative aspect-[16/11] rounded-lg overflow-hidden bg-charcoal">
+              <img
+                src="2016081215223139044.jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x420/2E312E/F4F1EA?text=STILL+3';"
+                alt="訓練營杜斯與史密提對峙"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-transparent to-transparent flex items-end p-3.5">
+                <p class="text-xs sm:text-sm text-parchment font-medium">訓練營內的信念衝突與對峙</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 劇照 4 (佔 4 欄) -->
+          <div
+            onclick="openLightbox('images.jpg', '【電影劇照】全連官兵在鋼鋸嶺崖頂等待完成安息日祈禱的杜斯：「沒有你，他們不願再上去（And they are not gonna go up there without you）。」')"
+            class="md:col-span-4 bento-card group cursor-pointer p-2.5 blur-fade-item delay-100"
+          >
+            <div class="relative aspect-[16/11] rounded-lg overflow-hidden bg-charcoal">
+              <img
+                src="images.jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x420/2E312E/F4F1EA?text=STILL+4';"
+                alt="沒有你他們不願再上去"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-transparent to-transparent flex items-end p-3.5">
+                <p class="text-xs sm:text-sm text-parchment font-medium">「沒有你，他們不願再上去」</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 劇照 5 (佔 4 欄) -->
+          <div
+            onclick="openLightbox('images (3).jpg', '【電影劇照】硝煙瀰漫的沖繩前田高地，手無寸鐵的軍醫在炮火中逆流奔向傷兵。')"
+            class="md:col-span-4 bento-card group cursor-pointer p-2.5 blur-fade-item delay-200"
+          >
+            <div class="relative aspect-[16/11] rounded-lg overflow-hidden bg-charcoal">
+              <img
+                src="images (3).jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x420/2E312E/F4F1EA?text=STILL+5';"
+                alt="炮火中奔跑的軍醫"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-transparent to-transparent flex items-end p-3.5">
+                <p class="text-xs sm:text-sm text-parchment font-medium">槍林彈雨中無畏奔跑的救護身影</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================
+       7. 電影上映與製作資訊 (Movie Info & Awards)
+       ========================================= -->
+  <section id="info" class="py-20 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="blur-fade-item max-w-3xl mb-14">
+        <div class="inline-flex items-center gap-2 text-copperGold font-display text-xs tracking-[0.25em] uppercase font-bold mb-2">
+          <span class="w-8 h-[1px] bg-copperGold"></span>
+          <span>PRODUCTION & RELEASE DETAILS</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment mb-4">
+          電影製作、上映與奧斯卡榮譽資訊
+        </h2>
+        <p class="text-mutedSand text-sm sm:text-base">
+          彙整自維基百科與影史公開資料之完整製作規格與國際獎項紀錄。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- 左側：製作與上映規格表 (7欄) -->
+        <div class="lg:col-span-7 bento-card p-6 sm:p-8 blur-fade-item">
+          <h3 class="font-serif text-xl font-bold text-parchment mb-6 pb-3 border-b border-oliveBorder/60 flex items-center gap-2.5">
+            <i class="fa-solid fa-film text-copperGold"></i>
+            <span>電影基本檔案</span>
+          </h3>
+          
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 text-sm">
+            <div>
+              <dt class="text-xs text-copperGold font-bold uppercase tracking-wider mb-1">華語地區片名</dt>
+              <dd class="text-parchment font-medium">《鋼鐵英雄》（台灣）<br>《血戰鋼鋸嶺》（中國大陸、香港）</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-copperGold font-bold uppercase tracking-wider mb-1">英文原名</dt>
+              <dd class="text-parchment font-display font-semibold">Hacksaw Ridge</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-copperGold font-bold uppercase tracking-wider mb-1">導演</dt>
+              <dd class="text-parchment font-medium">梅爾·吉勃遜（Mel Gibson）</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-copperGold font-bold uppercase tracking-wider mb-1">編劇</dt>
+              <dd class="text-parchment font-medium">羅伯特·申坎（Robert Schenkkan）<br>安德魯·奈特（Andrew Knight）</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-copperGold font-bold uppercase tracking-wider mb-1">首映與各地上映日期</dt>
+              <dd class="text-parchment font-medium leading-relaxed">
+                • 2016 年 9 月 4 日（威尼斯影展首映）<br>
+                • 2016 年 11 月 4 日（美國上映）<br>
+                • 2016 年 11 月 25 日（台灣上映）<br>
+                • 2016 年 12 月 8 日（中國大陸上映）
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-copperGold font-bold uppercase tracking-wider mb-1">片長與語言</dt>
+              <dd class="text-parchment font-medium leading-relaxed">
+                • 片長：139 分鐘<br>
+                • 語言：英語、日語<br>
+                • 台灣分級：輔 15 級
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-copperGold font-bold uppercase tracking-wider mb-1">製作預算與全球票房</dt>
+              <dd class="text-parchment font-medium leading-relaxed">
+                • 預算：約 4,000 萬美元<br>
+                • 全球總票房：約 1.8 億美元
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-copperGold font-bold uppercase tracking-wider mb-1">攝影與配樂</dt>
+              <dd class="text-parchment font-medium leading-relaxed">
+                • 攝影：賽門·達根（Simon Duggan）<br>
+                • 配樂：魯伯特·葛雷森-威廉斯
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 右側：第89屆奧斯卡與國際獎項榮譽 (5欄) -->
+        <div class="lg:col-span-5 bento-card border-beam-highlight p-6 sm:p-8 blur-fade-item delay-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-6 pb-3 border-b border-oliveBorder/60">
+              <div class="w-10 h-10 rounded-lg bg-copperGold/20 border border-copperGold/50 flex items-center justify-center text-copperGold">
+                <i class="fa-solid fa-trophy text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-parchment">第 89 屆奧斯卡金像獎</h3>
+                <p class="text-xs text-copperGold">89th Academy Awards (2017)</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-3.5 rounded-lg bg-crimsonRed/15 border border-crimsonRed/40">
+                <div class="text-xs font-bold text-crimsonRed uppercase tracking-wider mb-1">
+                  <i class="fa-solid fa-star mr-1"></i> 榮獲獎項（2 項大獎）
+                </div>
+                <ul class="text-sm text-parchment font-semibold space-y-1">
+                  <li>• 最佳剪輯（John Gilbert）</li>
+                  <li>• 最佳音效剪輯（Robert Mackenzie & Andy Wright）</li>
+                </ul>
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-oliveSmoke/60 border border-oliveBorder/60">
+                <div class="text-xs font-bold text-copperGold uppercase tracking-wider mb-1">
+                  入圍提名（共 6 項提名）
+                </div>
+                <ul class="text-sm text-mutedSand space-y-1">
+                  <li>• 最佳影片</li>
+                  <li>• 最佳導演（梅爾·吉勃遜）</li>
+                  <li>• 最佳男主角（安德魯·加菲爾德）</li>
+                  <li>• 最佳混音</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-oliveBorder/50 text-xs text-mutedSand flex items-center justify-between">
+            <span>同時榮獲英國電影學院獎（BAFTA）最佳剪輯</span>
+            <span class="text-copperGold font-bold">IMDb 8.1 / 10</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       頁尾 (Footer)
+       ========================================= -->
+  <footer class="bg-charcoal border-t border-oliveBorder/60 py-12 text-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="flex items-center justify-center gap-2.5 text-parchment font-serif font-bold text-lg">
+        <svg class="w-5 h-5 text-crimsonRed" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+        </svg>
+        <span>血戰鋼鋸嶺｜鋼鐵英雄 (Hacksaw Ridge)</span>
+      </div>
+      <p class="text-xs sm:text-sm text-mutedSand max-w-xl mx-auto leading-relaxed">
+        謹以此站致敬二戰美國陸軍軍醫戴斯蒙·湯瑪斯·杜斯（1919–2006）以及在太平洋戰場上奉獻生命的和平守護者。
+      </p>
+      <div class="text-xs text-mutedSand/70 pt-2">
+        歷史與電影資料參考：維基百科《鋼鐵英雄》條目及美國國會榮譽勳章官方檔案
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       高畫質燈箱檢視視窗 (Lightbox Modal)
+       ========================================= -->
+  <div
+    id="lightbox-modal"
+    onclick="closeLightboxOnBackdrop(event)"
+    class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+  >
+    <div class="relative max-w-4xl w-full bg-charcoalLight border border-copperGold/40 rounded-2xl overflow-hidden shadow-2xl">
+      <!-- 關閉按鈕 -->
+      <button
+        onclick="closeLightbox()"
+        aria-label="關閉預覽"
+        class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-charcoal/85 border border-oliveBorder text-parchment hover:border-crimsonRed hover:text-crimsonRed flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <!-- 圖片預覽區 -->
+      <div class="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img
+          id="lightbox-img"
+          src=""
+          alt="劇照與海報大圖檢視"
+          class="max-h-[75vh] w-auto object-contain"
+        />
+      </div>
+
+      <!-- 說明文字區 -->
+      <div class="p-4 sm:p-5 bg-charcoalLight border-t border-oliveBorder/60 flex items-center justify-between gap-4">
+        <p id="lightbox-caption" class="text-xs sm:text-sm text-parchment leading-relaxed"></p>
+        <button
+          onclick="closeLightbox()"
+          class="shrink-0 px-4 py-1.5 rounded-lg bg-oliveSmoke border border-oliveBorder text-xs text-copperGold hover:border-copperGold cursor-pointer"
+        >
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       互動腳本：Magic UI 動畫驅動、計數器與燈箱
+       ========================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. 手機版選單切換
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileNavLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // 2. Magic UI: Blur Fade 捲動進場偵測 (IntersectionObserver)
+      const blurFadeElements = document.querySelectorAll('.blur-fade-item');
+      const fadeObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      blurFadeElements.forEach(el => fadeObserver.observe(el));
+
+      // 3. Magic UI: Number Ticker 數字滾動計數器
+      const tickers = document.querySelectorAll('.number-ticker');
+      let tickersStarted = false;
+
+      const animateTicker = (el) => {
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        if (target === 0) {
+          el.textContent = '0';
+          return;
+        }
+        const duration = 1800; // 1.8秒平滑完成
+        const startTime = performance.now();
+
+        const updateCount = (currentTime) => {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // easeOutExpo 緩動公式
+          const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          const currentVal = Math.floor(easeProgress * target);
+          el.textContent = currentVal;
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCount);
+          } else {
+            el.textContent = target;
+          }
+        };
+
+        requestAnimationFrame(updateCount);
+      };
+
+      const statsGrid = document.getElementById('stats-grid');
+      if (statsGrid) {
+        const tickerObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !tickersStarted) {
+              tickersStarted = true;
+              tickers.forEach(ticker => animateTicker(ticker));
+            }
+          });
+        }, { threshold: 0.25 });
+
+        tickerObserver.observe(statsGrid);
+      }
+
+      // 4. Magic UI: Bento Grid 滑鼠聚光燈追蹤 (Spotlight Effect)
+      const bentoCards = document.querySelectorAll('.bento-card');
+      bentoCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+      });
+    });
+
+    // 5. 高畫質燈箱控制函式
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(imgSrc, captionText) {
+      if (!lightboxModal || !lightboxImg || !lightboxCaption) return;
+      lightboxImg.src = imgSrc;
+      lightboxCaption.textContent = captionText;
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      if (!lightboxModal) return;
+      lightboxModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightboxOnBackdrop(event) {
+      if (event.target === lightboxModal) {
+        closeLightbox();
+      }
+    }
+
+    // 支援 ESC 鍵關閉燈箱
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
